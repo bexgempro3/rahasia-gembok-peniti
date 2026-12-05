@@ -133,38 +133,38 @@ const SPARK_BURSTS = [
  * Camera keyframes across Shots 1..6 (portrait 9:16 composition keeping hero in y = 18%-68% safe zone).
  */
 const CAM_KEYS = [
-  // Shot 1: Hero 3/4 establishing portrait, subtle pedestal rise
-  { t: 0.0, pos: [1.15, 1.85, 5.95], target: [0.0, 1.32, 0.0], fov: 36 },
-  { t: 4.5, pos: [0.65, 1.68, 5.55], target: [-0.04, 1.30, 0.0], fov: 36 },
-  { t: 7.2, pos: [0.35, 1.52, 5.30], target: [0.0, 1.25, 0.0], fov: 35 },
+  // Shot 1: Hero 3/4 establishing portrait, framed generously with clean top/bottom safe zones
+  { t: 0.0, pos: [1.35, 1.95, 7.15], target: [0.0, 1.38, 0.0], fov: 36 },
+  { t: 4.5, pos: [0.85, 1.82, 6.75], target: [-0.08, 1.36, 0.0], fov: 36 },
+  { t: 7.2, pos: [0.45, 1.62, 6.25], target: [0.0, 1.30, 0.0], fov: 35 },
 
   // Shot 2: Front-3/4 cutaway reveal -> push into the 5 pin stacks
-  { t: 9.6, pos: [0.18, 1.26, 4.45], target: [0.0, 1.05, 0.0], fov: 34 },
-  { t: 15.2, pos: [0.06, 1.12, 3.85], target: [0.0, 0.96, 0.0], fov: 33 },
+  { t: 9.6, pos: [0.18, 1.28, 4.85], target: [0.0, 1.04, 0.0], fov: 34 },
+  { t: 15.2, pos: [0.06, 1.12, 4.15], target: [0.0, 0.96, 0.0], fov: 33 },
 
   // Shot 3: Close-up on the 5 pin stacks & jammed Shear Line
-  { t: 16.5, pos: [0.0, 1.06, 3.35], target: [0.0, 0.92, 0.0], fov: 31 },
-  { t: 21.3, pos: [0.08, 1.02, 3.25], target: [0.0, 0.90, 0.0], fov: 31 },
+  { t: 16.5, pos: [0.0, 1.04, 3.65], target: [0.0, 0.92, 0.0], fov: 31 },
+  { t: 21.3, pos: [0.08, 1.02, 3.55], target: [0.0, 0.90, 0.0], fov: 31 },
 
   // Shot 4: Macro zoom into microscopic gap + Pin #3 + keyway tension wrench
-  { t: 22.8, pos: [0.04, 0.98, 2.38], target: [0.0, 0.88, 0.0], fov: 28 },
-  { t: 25.0, pos: [-0.26, 0.84, 3.20], target: [-0.22, 0.78, 0.0], fov: 30 },
-  { t: 28.4, pos: [-0.04, 0.92, 2.55], target: [0.0, 0.84, 0.0], fov: 28 },
-  { t: 31.6, pos: [-0.14, 0.96, 3.32], target: [-0.05, 0.86, 0.0], fov: 31 },
+  { t: 22.8, pos: [0.04, 0.96, 2.85], target: [0.0, 0.88, 0.0], fov: 29 },
+  { t: 25.0, pos: [-0.26, 0.86, 3.55], target: [-0.22, 0.80, 0.0], fov: 30 },
+  { t: 28.4, pos: [-0.04, 0.92, 2.95], target: [0.0, 0.84, 0.0], fov: 29 },
+  { t: 31.6, pos: [-0.14, 0.96, 3.62], target: [-0.05, 0.86, 0.0], fov: 31 },
 
   // Shot 5: Dynamic macro tracking across keyway following the hairpin!
-  { t: 33.4, pos: [0.02, 0.94, 2.85], target: [0.0, 0.86, 0.0], fov: 30 },
-  { t: 36.6, pos: [0.04, 0.96, 2.75], target: [0.0, 0.88, 0.0], fov: 30 },
-  { t: 39.2, pos: [-0.28, 0.96, 3.05], target: [-0.24, 0.88, 0.0], fov: 30 },
-  { t: 40.9, pos: [0.28, 0.96, 3.05], target: [0.22, 0.88, 0.0], fov: 30 },
-  { t: 42.2, pos: [-0.12, 0.96, 3.00], target: [-0.10, 0.88, 0.0], fov: 30 },
+  { t: 33.4, pos: [0.02, 0.94, 3.25], target: [0.0, 0.86, 0.0], fov: 30 },
+  { t: 36.6, pos: [0.04, 0.96, 3.15], target: [0.0, 0.88, 0.0], fov: 30 },
+  { t: 39.2, pos: [-0.24, 0.96, 3.40], target: [-0.20, 0.88, 0.0], fov: 30 },
+  { t: 40.9, pos: [0.24, 0.96, 3.40], target: [0.20, 0.88, 0.0], fov: 30 },
+  { t: 42.2, pos: [-0.10, 0.96, 3.35], target: [-0.08, 0.88, 0.0], fov: 30 },
 
   // Shot 6: Final pin #4 -> swift pull-back & tilt-up for full padlock shackle pop climax!
-  { t: 43.3, pos: [0.20, 0.96, 2.72], target: [0.18, 0.88, 0.0], fov: 29 },
-  { t: 44.5, pos: [0.14, 1.02, 2.95], target: [0.08, 0.92, 0.0], fov: 30 },
-  { t: 46.2, pos: [0.42, 1.62, 5.45], target: [0.0, 1.48, 0.0], fov: 36 },
-  { t: 48.2, pos: [0.68, 1.88, 6.15], target: [0.0, 1.65, 0.0], fov: 37 },
-  { t: 51.2, pos: [0.85, 1.95, 6.25], target: [0.0, 1.66, 0.0], fov: 37 },
+  { t: 43.3, pos: [0.18, 0.96, 3.10], target: [0.16, 0.88, 0.0], fov: 30 },
+  { t: 44.5, pos: [0.14, 1.02, 3.30], target: [0.08, 0.92, 0.0], fov: 30 },
+  { t: 46.2, pos: [0.48, 1.78, 6.45], target: [0.0, 1.62, 0.0], fov: 36 },
+  { t: 48.2, pos: [0.72, 2.08, 7.55], target: [0.0, 1.88, 0.0], fov: 37 },
+  { t: 51.2, pos: [0.92, 2.15, 7.65], target: [0.0, 1.88, 0.0], fov: 37 },
 ];
 
 function evalCamera(t) {
@@ -380,20 +380,20 @@ export function evaluateState(t) {
   let hpVisible = t >= KEY_TIMES.hairpinEnter - 0.2;
 
   if (t < KEY_TIMES.laserStart) {
-    // Shot 1: Glides in from left and taps the brass padlock front twice!
+    // Shot 1: Glides prominently in from left in clear silhouette and taps the brass padlock front twice!
     const enter = easeOutCubic(invLerp(KEY_TIMES.hairpinEnter, KEY_TIMES.tap1 - 0.15, t));
     const exit = easeInOutCubic(invLerp(6.2, 7.25, t));
     const tap1Swing = bell(t, KEY_TIMES.tap1 - 0.16, KEY_TIMES.tap1 + 0.16);
     const tap2Swing = bell(t, KEY_TIMES.tap2 - 0.16, KEY_TIMES.tap2 + 0.16);
-    const tapPush = (tap1Swing + tap2Swing) * 0.18;
+    const tapPush = (tap1Swing + tap2Swing) * 0.22;
 
     hpPos = [
-      lerp(-2.8, -0.26, enter) + tapPush * 0.4 - exit * 2.4,
-      lerp(1.38, 1.06, enter) - tapPush * 0.25,
-      lerp(0.95, 0.56, enter) - tapPush * 0.85,
+      lerp(-2.5, 0.22, enter) + tapPush * 0.25 - exit * 2.6,
+      lerp(1.45, 1.12, enter) - tapPush * 0.18,
+      lerp(1.15, 0.62, enter) - tapPush * 0.28,
     ];
-    hpRotY = -0.22;
-    hpRotZ = -0.14 - (tap1Swing + tap2Swing) * 0.14;
+    hpRotY = 0.28;
+    hpRotZ = -0.18 - (tap1Swing + tap2Swing) * 0.16;
   } else if (t < KEY_TIMES.pickInsertStart) {
     hpVisible = false;
   } else if (t < PICKS[0].moveStart) {

@@ -13,8 +13,8 @@ export function createToolsAssembly(maps) {
   const hairpinGroup = new THREE.Group();
 
   const blackEnamelMat = new THREE.MeshStandardMaterial({
-    color: PALETTE.hairpinBlack,
-    metalness: 0.45,
+    color: 0x2d3546,
+    metalness: 0.68,
     roughness: 0.22,
   });
 
@@ -33,7 +33,7 @@ export function createToolsAssembly(maps) {
     new THREE.Vector3(0.0, 0.0, 0),
     new THREE.Vector3(0.022, -0.015, 0),
   ]);
-  const tipGeo = new THREE.TubeGeometry(tipCurve, 28, 0.016, 12, false);
+  const tipGeo = new THREE.TubeGeometry(tipCurve, 28, 0.021, 12, false);
   const tipMesh = new THREE.Mesh(tipGeo, bareTipMat);
   tipMesh.castShadow = true;
   hairpinGroup.add(tipMesh);
@@ -46,7 +46,7 @@ export function createToolsAssembly(maps) {
     new THREE.Vector3(-1.82, -0.035, 0),
     new THREE.Vector3(-2.15, -0.055, 0),
   ]);
-  const shaftGeo = new THREE.TubeGeometry(shaftCurve, 36, 0.017, 12, false);
+  const shaftGeo = new THREE.TubeGeometry(shaftCurve, 36, 0.022, 12, false);
   const shaftMesh = new THREE.Mesh(shaftGeo, blackEnamelMat);
   shaftMesh.castShadow = true;
   hairpinGroup.add(shaftMesh);
@@ -63,7 +63,7 @@ export function createToolsAssembly(maps) {
     new THREE.Vector3(-1.54, 0.068, 0),
     new THREE.Vector3(-1.42, 0.045, 0),
   ]);
-  const loopGeo = new THREE.TubeGeometry(loopCurve, 44, 0.016, 12, false);
+  const loopGeo = new THREE.TubeGeometry(loopCurve, 44, 0.021, 12, false);
   const loopMesh = new THREE.Mesh(loopGeo, blackEnamelMat);
   loopMesh.castShadow = true;
   hairpinGroup.add(loopMesh);

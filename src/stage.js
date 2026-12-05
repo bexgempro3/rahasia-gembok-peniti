@@ -93,8 +93,8 @@ export function createStudioStage(canvas, width, height) {
   scene.add(hemi);
 
   // Overhead Key Softbox Light (tight shadow frustum)
-  const keyLight = new THREE.DirectionalLight(PALETTE.keyLight, 2.55);
-  keyLight.position.set(2.4, 5.2, 3.8);
+  const keyLight = new THREE.DirectionalLight(PALETTE.keyLight, 2.75);
+  keyLight.position.set(2.2, 4.8, 4.4);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(2048, 2048);
   keyLight.shadow.camera.near = 1.0;
@@ -108,18 +108,23 @@ export function createStudioStage(canvas, width, height) {
   scene.add(keyLight);
 
   // Cool Cyan Edge Rim Light
-  const rimLight = new THREE.DirectionalLight(PALETTE.rimLight, 1.75);
+  const rimLight = new THREE.DirectionalLight(PALETTE.rimLight, 1.85);
   rimLight.position.set(-4.2, 2.8, -2.6);
   scene.add(rimLight);
 
+  // Warm Front Studio Softbox Fill so closed brass face gleams rich gold (not dark bronze)
+  const frontSoftFill = new THREE.DirectionalLight(0xffe9c7, 1.05);
+  frontSoftFill.position.set(-1.4, 1.6, 5.2);
+  scene.add(frontSoftFill);
+
   // Subtle Warm Front-Right Specular Glint Light (drifts gently over time)
-  const glintLight = new THREE.PointLight(0xffdfaa, 1.6, 12, 1.5);
-  glintLight.position.set(1.8, 1.2, 2.6);
+  const glintLight = new THREE.PointLight(0xffdfaa, 2.1, 14, 1.4);
+  glintLight.position.set(1.8, 1.3, 2.8);
   scene.add(glintLight);
 
   // Subtle Under-Fill so interior chambers stay legible
-  const fillLight = new THREE.DirectionalLight(PALETTE.bounceLight, 0.65);
-  fillLight.position.set(0.2, -1.8, 3.2);
+  const fillLight = new THREE.DirectionalLight(PALETTE.bounceLight, 0.75);
+  fillLight.position.set(0.2, -1.6, 3.4);
   scene.add(fillLight);
 
   // =========================================================================

@@ -70,19 +70,34 @@ export function createOverlay(canvas, width, height, transcriptData) {
     };
   }
 
-  function drawCallout(anchorX, anchorY, boxX, boxY, title, subtitle, accentColor, alpha) {
+  function drawCallout(anchorX, anchorY, prefBoxX, prefBoxY, title, subtitle, accentColor, alpha) {
     if (alpha <= 0.01) return;
     ctx.save();
     ctx.globalAlpha = clamp(alpha);
+
+    // Compute pill dimensions first so box NEVER clips off 720x1280 portrait edges!
+    ctx.font = "800 20px 'Montserrat', sans-serif";
+    const tw = ctx.measureText(title).width;
+    ctx.font = "700 14px 'JetBrains Mono', monospace";
+    const sw = subtitle ? ctx.measureText(subtitle).width : 0;
+    const padX = 16;
+    const bw = Math.max(tw, sw) + padX * 2;
+    const bh = subtitle ? 58 : 40;
+
+    const rawBx = prefBoxX >= anchorX ? prefBoxX : prefBoxX - bw;
+    const bx = clamp(rawBx, 26, width - bw - 26);
+    const by = clamp(prefBoxY - bh / 2, 140, height - 350);
+    const boxEdgeX = anchorX < bx + bw * 0.5 ? bx : bx + bw;
+    const boxCenterY = by + bh / 2;
 
     // Leader line + dot
     ctx.strokeStyle = accentColor;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(anchorX, anchorY);
-    const midX = (anchorX + boxX) * 0.5;
-    ctx.lineTo(midX, boxY);
-    ctx.lineTo(boxX, boxY);
+    const midX = (anchorX + boxEdgeX) * 0.5;
+    ctx.lineTo(midX, boxCenterY);
+    ctx.lineTo(boxEdgeX, boxCenterY);
     ctx.stroke();
 
     ctx.fillStyle = accentColor;
@@ -93,21 +108,10 @@ export function createOverlay(canvas, width, height, transcriptData) {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Pill box
-    ctx.font = "800 20px 'Montserrat', sans-serif";
-    const tw = ctx.measureText(title).width;
-    ctx.font = "700 14px 'JetBrains Mono', monospace";
-    const sw = subtitle ? ctx.measureText(subtitle).width : 0;
-    const padX = 16;
-    const bw = Math.max(tw, sw) + padX * 2;
-    const bh = subtitle ? 56 : 38;
-    const bx = boxX > anchorX ? boxX : boxX - bw;
-    const by = boxY - bh / 2;
-
     drawRoundedRect(ctx, bx, by, bw, bh, 10);
     ctx.fillStyle = CSS_COLORS.pillBg;
     ctx.fill();
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.strokeStyle = accentColor;
     ctx.stroke();
 
@@ -115,12 +119,12 @@ export function createOverlay(canvas, width, height, transcriptData) {
     ctx.font = "800 20px 'Montserrat', sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(title, bx + padX, subtitle ? by + 20 : by + bh / 2);
+    ctx.fillText(title, bx + padX, subtitle ? by + 21 : by + bh / 2);
 
     if (subtitle) {
-      ctx.fillStyle = "#D6E2F5";
+      ctx.fillStyle = "#E0EAFA";
       ctx.font = "700 14px 'JetBrains Mono', monospace";
-      ctx.fillText(subtitle, bx + padX, by + 40);
+      ctx.fillText(subtitle, bx + padX, by + 42);
     }
     ctx.restore();
   }
@@ -315,30 +319,30 @@ export function createOverlay(canvas, width, height, transcriptData) {
       ctx.restore();
     }
 
-    // 7. Kinetic Zack D. Films Subtitles (Lower Safe Zone y = 78%-83%, clear of padlock)
+    // 7. Kinetic Zack D. Films Subtitles (Lower Safe Zone y = 81%-86%, clear of padlock)
     const activeChunk = chunks.find((c) => t >= c.start && t <= c.end);
     if (activeChunk) {
       ctx.save();
-      const baseSize = 42;
-      const centerY = Math.round(height * 0.805);
-      const maxLineW = width - 96;
+      const baseSize = 40;
+      const centerY = Math.round(height * 0.835);
+      const maxLineW = width - 84;
 
-      // Wrap words into 1 or 2 crisp lines
+      // Wrap words into 1 or 2 crisp lines with generous inter-word spacing
       ctx.font = `900 ${baseSize}px 'Montserrat', sans-serif`;
       const lines = [];
       let curLine = [];
       let curW = 0;
-      const spaceW = ctx.measureText(" ").width;
+      const wordGap = Math.max(ctx.measureText(" ").width * 1.75, 20);
 
       for (const w of activeChunk.words) {
         const ww = ctx.measureText(w.word.toUpperCase()).width;
-        if (curLine.length && curW + spaceW + ww > maxLineW) {
+        if (curLine.length && curW + wordGap + ww > maxLineW) {
           lines.push(curLine);
           curLine = [w];
           curW = ww;
         } else {
           curLine.push(w);
-          curW += (curLine.length > 1 ? spaceW : 0) + ww;
+          curW += (curLine.length > 1 ? wordGap : 0) + ww;
         }
       }
       if (curLine.length) lines.push(curLine);
@@ -351,7 +355,7 @@ export function createOverlay(canvas, width, height, transcriptData) {
         const texts = line.map((w) => w.word.toUpperCase());
         ctx.font = `900 ${baseSize}px 'Montserrat', sans-serif`;
         const widths = texts.map((txt) => ctx.measureText(txt).width);
-        const totalW = widths.reduce((a, b) => a + b, 0) + spaceW * (texts.length - 1);
+        const totalW = widths.reduce((a, b) => a + b, 0) + wordGap * (texts.length - 1);
         let cursorX = (width - totalW) / 2;
 
         line.forEach((w, wi) => {
@@ -362,13 +366,13 @@ export function createOverlay(canvas, width, height, transcriptData) {
           ctx.save();
           ctx.translate(cx, ly);
           if (isActive) {
-            ctx.scale(1.09, 1.09);
+            ctx.scale(1.08, 1.08);
           }
           ctx.font = `900 ${baseSize}px 'Montserrat', sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.lineJoin = "round";
-          ctx.lineWidth = 11;
+          ctx.lineWidth = 10;
           ctx.strokeStyle = CSS_COLORS.strokeDark;
           ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
           ctx.shadowBlur = 12;
@@ -381,7 +385,7 @@ export function createOverlay(canvas, width, height, transcriptData) {
           ctx.fillText(txt, 0, 0);
           ctx.restore();
 
-          cursorX += widths[wi] + spaceW;
+          cursorX += widths[wi] + wordGap;
         });
       });
       ctx.restore();

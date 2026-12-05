@@ -250,13 +250,13 @@ export function createPadlockAssembly(maps) {
     rib.receiveShadow = true;
     bodyGroup.add(rib);
 
-    // Subtle dark vertical recess cylinder shadow behind each pin chamber
+    // Subtle dark vertical recess cylinder shadow strictly BEHIND each pin chamber (-Z half only)
     if (i < 5) {
       const recess = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.075, 0.075, 0.80, 16, 1, true, Math.PI, Math.PI),
+        new THREE.CylinderGeometry(0.076, 0.076, 0.80, 16, 1, true, Math.PI * 0.5, Math.PI),
         brassCavityMat
       );
-      recess.position.set(LOCK_DIM.pinX[i], 1.26, -0.02);
+      recess.position.set(LOCK_DIM.pinX[i], 1.26, -0.045);
       bodyGroup.add(recess);
     }
   }
@@ -347,26 +347,46 @@ export function createPadlockAssembly(maps) {
   plugPivot.position.set(-0.08, LOCK_DIM.plugY, -0.02);
   root.add(plugPivot);
 
-  // Half-cutaway horizontal brass cylinder barrel (open in front z > 0 so keyway & pins show!)
+  // Half-cutaway horizontal brass cylinder barrel:
+  // Rear curved shell (-Z half: theta from 0.52*PI to 1.48*PI) so FRONT (+Z) is 100% OPEN to camera!
+  // Blue Key Pins, keyway floor, hairpin, and tension wrench stay crystal clear!
+  const plugMatDouble = brassPlugMat.clone();
+  plugMatDouble.side = THREE.DoubleSide;
   const plugBarrelGeo = new THREE.CylinderGeometry(
     LOCK_DIM.plugR,
     LOCK_DIM.plugR,
     1.44,
     36,
     1,
-    false,
-    Math.PI * 0.72,
-    Math.PI * 1.56
+    true,
+    Math.PI * 0.52,
+    Math.PI * 0.96
   );
   plugBarrelGeo.rotateZ(Math.PI / 2);
-  const plugBarrel = new THREE.Mesh(plugBarrelGeo, brassPlugMat);
+  const plugBarrel = new THREE.Mesh(plugBarrelGeo, plugMatDouble);
   plugBarrel.castShadow = true;
   plugBarrel.receiveShadow = true;
   plugPivot.add(plugBarrel);
 
+  // Machined top & bottom cutaway rim strips of the cylinder plug so its circular profile & rotation read crisply
+  const plugTopLip = new THREE.Mesh(new THREE.BoxGeometry(1.44, 0.026, 0.06), brassCutMat);
+  plugTopLip.position.set(0, LOCK_DIM.plugR - 0.013, -0.02);
+  plugPivot.add(plugTopLip);
+
+  const plugBotLip = new THREE.Mesh(new THREE.BoxGeometry(1.44, 0.038, 0.14), brassCutMat);
+  plugBotLip.position.set(0, -LOCK_DIM.plugR + 0.019, 0.01);
+  plugPivot.add(plugBotLip);
+
+  // Subtle horizontal brass divider ribs between key-pin bores inside the plug (machined cutaway look!)
+  for (const rx of [-0.52, -0.28, -0.04, 0.20, 0.44, 0.68]) {
+    const plugRib = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.42, 0.07), brassCutMat);
+    plugRib.position.set(rx, 0.0, -0.055);
+    plugPivot.add(plugRib);
+  }
+
   // Machined flat keyway floor rail inside the plug
-  const keywayFloor = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.05, 0.16), brassCutMat);
-  keywayFloor.position.set(0, -0.165, 0.02);
+  const keywayFloor = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.045, 0.15), gunmetalMat);
+  keywayFloor.position.set(0, -0.175, 0.02);
   plugPivot.add(keywayFloor);
 
   // Keyway front escutcheon ring on left face (x = -0.73 in plugPivot local)
