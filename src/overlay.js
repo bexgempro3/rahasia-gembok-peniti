@@ -13,14 +13,19 @@ function buildCaptionChunks(words) {
 
   const flush = () => {
     if (!buf.length) return;
-    chunks.push({
-      start: buf[0].start + NARR_OFFSET,
-      end: buf[buf.length - 1].end + NARR_OFFSET + 0.14,
-      words: buf.map((w) => ({
+    const normWords = buf.map((w) => {
+      // Prevent Whisper inter-scene silence absorption from popping captions early
+      const effStart = w.end - w.start > 0.75 ? w.end - 0.52 : w.start;
+      return {
         word: String(w.word || "").trim(),
-        start: w.start + NARR_OFFSET,
+        start: effStart + NARR_OFFSET,
         end: w.end + NARR_OFFSET,
-      })),
+      };
+    });
+    chunks.push({
+      start: normWords[0].start,
+      end: normWords[normWords.length - 1].end + 0.14,
+      words: normWords,
     });
     buf = [];
     chars = 0;
