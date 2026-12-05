@@ -1,0 +1,74 @@
+name: QA & Look-Dev Stills
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "lookdev | qa | styleref"
+        required: true
+        default: "lookdev"
+      times:
+        description: "Space-separated timestamps for lookdev or styleref"
+        required: false
+        default: "2.0 8.5 22.0 34.0"
+      motion_range:
+        description: "start:end:step for motion-burst QA sheet"
+        required: false
+        default: "26.0:27.0:0.20"
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cache npm & Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('package.json') }}
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+
+      - name: Run Look-Dev Stills
+        if: inputs.mode == 'lookdev'
+        run: |
+          mkdir -p out/lookdev
+          node scripts/still.mjs . ${{ inputs.times }} --size 720x1280 --angle swiftshader --out out/lookdev
+          node scripts/still.mjs . ${{ inputs.times }} --size 720x1280 --scale 0.5 --cols 2 --angle swiftshader --sheet out/lookdev/lookdev-sheet.jpg
+
+      - name: Run Contact-Sheet QA + Audio Mix Check
+        if: inputs.mode == 'qa'
+        run: |
+          mkdir -p out/qa
+          node scripts/still.mjs . --count 9 --size 720x1280 --scale 0.45 --cols 3 --angle swiftshader --sheet out/qa/contact-scenes.jpg
+          node scripts/still.mjs . --range ${{ inputs.motion_range }} --size 720x1280 --scale 0.45 --cols 3 --angle swiftshader --sheet out/qa/contact-motion.jpg
+          node scripts/events.mjs . --size 720x1280 --angle swiftshader --out audio/events.json
+          pip install --quiet numpy scipy soundfile
+          if [ -f audio/fetch_sfx.mjs ]; then node audio/fetch_sfx.mjs; fi
+          if [ -f audio/mix.py ]; then python3 audio/mix.py; fi
+
+      - name: Generate Style Reference (2x2)
+        if: inputs.mode == 'styleref'
+        run: |
+          node scripts/still.mjs . ${{ inputs.times }} --size 720x1280 --scale 0.75 --cols 2 --angle swiftshader --sheet out/style-ref.jpg
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ inputs.mode }}
+          path: |
+            out/
+            audio/events.json
+            audio/mix.wav
+          retention-days: 1
+          if-no-files-found: ignore

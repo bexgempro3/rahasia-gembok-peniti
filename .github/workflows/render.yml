@@ -1,0 +1,179 @@
+name: Render Film (Parallel Matrix)
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "Number of parallel chunks (max 16)"
+        required: false
+        default: "12"
+      crf:
+        description: "x264 CRF quality"
+        required: false
+        default: "21"
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      dur: ${{ steps.plan.outputs.dur }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cache npm & Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('package.json') }}
+
+      - name: Install Node, Playwright & Python Audio Deps
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+          pip install --quiet numpy scipy soundfile
+
+      - name: Export Events, Fetch CC0 SFX & Build Stereo Mix
+        run: |
+          node scripts/events.mjs . --size 720x1280 --angle swiftshader --out audio/events.json
+          if [ -f audio/fetch_sfx.mjs ]; then node audio/fetch_sfx.mjs; fi
+          python3 audio/mix.py
+
+      - name: Compute Render Matrix
+        id: plan
+        run: |
+          node -e '
+            const fs = require("fs");
+            const ev = JSON.parse(fs.readFileSync("audio/events.json", "utf8"));
+            const fps = 24;
+            const totalFrames = Math.max(1, Math.ceil(ev.dur * fps));
+            const maxChunks = Math.min(16, Math.max(1, Number(process.env.CHUNKS || 12)));
+            const chunks = Math.min(maxChunks, totalFrames);
+            const per = Math.ceil(totalFrames / chunks);
+            const list = [];
+            for (let i = 0; i < chunks; i++) {
+              const start = i * per;
+              const end = Math.min(totalFrames, start + per);
+              if (start < end) list.push({ idx: String(i).padStart(2, "0"), start, end });
+            }
+            console.log(`DUR=${ev.dur}s, totalFrames=${totalFrames}, chunks=${list.length}`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `dur=${ev.dur}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `total_frames=${totalFrames}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include: list })}\n`);
+          '
+        env:
+          CHUNKS: ${{ inputs.chunks }}
+
+      - name: Upload Audio Mix & Events
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundle-audio
+          path: |
+            audio/mix.wav
+            audio/events.json
+          retention-days: 1
+
+  render:
+    needs: bundle
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJson(needs.bundle.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cache npm & Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('package.json') }}
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+
+      - name: Render Muted Chunk ${{ matrix.idx }} ([${{ matrix.start }}, ${{ matrix.end }}))
+        run: |
+          mkdir -p out/chunks
+          node scripts/render-chunk.mjs . \
+            --start ${{ matrix.start }} \
+            --end ${{ matrix.end }} \
+            --fps 24 \
+            --size 720x1280 \
+            --workers 2 \
+            --crf ${{ inputs.crf }} \
+            --preset fast \
+            --angle swiftshader \
+            --out out/chunks/chunk_${{ matrix.idx }}.mp4
+
+      - name: Upload Chunk ${{ matrix.idx }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.idx }}
+          path: out/chunks/chunk_${{ matrix.idx }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: [bundle, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded
+
+      - name: Concatenate Chunks & Two-Pass Loudnorm Audio Mux
+        run: |
+          mkdir -p out
+          find "$PWD/downloaded" -name "chunk_*.mp4" | sort | awk '{print "file \x27" $0 "\x27"}' > out/chunks.txt
+          cat out/chunks.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/chunks.txt -c copy -movflags +faststart out/video_muted.mp4
+
+          AUDIO=$(find "$PWD/downloaded" -name "mix.wav" | head -n 1)
+          export MEASURED=$(ffmpeg -hide_banner -i "$AUDIO" -af "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json" -f null - 2>&1)
+          AF=$(node -e '
+            const m = (process.env.MEASURED || "").match(/\{\s*"input_i"[\s\S]*?\}/);
+            if (!m) { console.log("aformat=sample_rates=48000:channel_layouts=stereo,apad"); process.exit(0); }
+            const j = JSON.parse(m[0]);
+            console.log(`loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset},aformat=sample_rates=48000:channel_layouts=stereo,apad`);
+          ')
+          echo "Audio filter: $AF"
+          ffmpeg -y -loglevel error \
+            -i out/video_muted.mp4 -i "$AUDIO" \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy -af "$AF" -c:a aac -b:a 128k -ar 48000 -ac 2 \
+            -shortest -movflags +faststart out/film.mp4
+
+          echo "=== FFPROBE ==="
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels \
+            -of json out/film.mp4
+
+          echo "=== BLACKDETECT & LOUDNESS ==="
+          ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" \
+            -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 \
+            | grep -E "black_start|max_volume|mean_volume|I:|Peak:" || true
+
+      - name: Upload Final Film
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          path: out/film.mp4
+          retention-days: 1

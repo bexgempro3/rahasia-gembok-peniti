@@ -1,0 +1,5 @@
+node_modules/
+.sfx-cache/
+out/
+*.tmp
+.DS_Store

@@ -1,0 +1,30 @@
+{
+  "voice": "Charon",
+  "defaultStyle": "energetic curious explainer",
+  "scenes": [
+    {
+      "text": "Pernah penasaran, gimana gembok baja sekuat ini bisa dibobol cuma pakai sebatang peniti?",
+      "style": "curious punchy hook"
+    },
+    {
+      "text": "Kalau kita belah bagian dalamnya, ada lima tumpukan pin pegas yang terbagi dua: pin bawah berwarna biru, dan pin atas berwarna merah.",
+      "style": "clear informative explainer"
+    },
+    {
+      "text": "Selama pin merah ini masih mengganjal di garis batas, silinder kunci nggak akan bisa berputar sama sekali.",
+      "style": "firm clear explainer"
+    },
+    {
+      "text": "Rahasianya ada di cacat mikroskopis pabrik. Saat alat penahan memutar silinder sedikit saja, satu pin paling sempit bakal langsung terjepit.",
+      "style": "intrigued focused tone"
+    },
+    {
+      "text": "Nah, ujung peniti tinggal mendorong pin yang terjepit itu naik sampai sejajar di garis batas. <short pause> Klik! Pin merah pun mengunci di atas, lalu kita ulangi ke pin berikutnya satu per satu.",
+      "style": "crisp rhythmic pace"
+    },
+    {
+      "text": "Begitu pin terakhir sejajar... semua penghalang lenyap, silinder berputar bebas, dan gembok langsung terbuka!",
+      "style": "dramatic triumphant reveal"
+    }
+  ]
+}

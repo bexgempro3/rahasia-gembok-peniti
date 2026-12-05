@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rahasia Gembok Dibobol Pakai Peniti</title>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("assets/fonts/Montserrat-Var.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/JetBrainsMono-Var.ttf") format("truetype");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: block;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #0f131c;
+    }
+    .stage {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      display: block;
+    }
+    #hud {
+      pointer-events: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="hud"></canvas>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

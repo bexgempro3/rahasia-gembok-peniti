@@ -1,0 +1,1549 @@
+{
+  "d084e5e249e4b910": {
+    "data": {
+      "task": "transcribe",
+      "language": "Indonesian",
+      "duration": 48.789999616,
+      "text": " Pernah penasaran, gimana gembok baja sekuat ini bisa dibobol cuma pakai sebatang peniti? Kalo kita belah bagian dalamnya, ada lima tumpukan pin pegas yang terbagi dua, pin bawah berwarna biru, dan pin atas berwarna merah. Selama pin merah ini masih mengganjal di garis batas, silinder kunci nggak akan bisa berputar sama sekali. Rahasianya ada di cacat mikroskopis pabrik. Saat alat penahan memutar silinder sedikit saja, satu pin paling sempit bakal langsung terjepit. Nah, selesai!",
+      "words": [
+        {
+          "word": "Pernah",
+          "start": 0,
+          "end": 0.28
+        },
+        {
+          "word": "penasaran,",
+          "start": 0.28,
+          "end": 1.14
+        },
+        {
+          "word": "gimana",
+          "start": 1.14,
+          "end": 1.9
+        },
+        {
+          "word": "gembok",
+          "start": 1.9,
+          "end": 2.36
+        },
+        {
+          "word": "baja",
+          "start": 2.36,
+          "end": 2.72
+        },
+        {
+          "word": "sekuat",
+          "start": 2.72,
+          "end": 3.22
+        },
+        {
+          "word": "ini",
+          "start": 3.22,
+          "end": 3.48
+        },
+        {
+          "word": "bisa",
+          "start": 3.48,
+          "end": 3.72
+        },
+        {
+          "word": "dibobol",
+          "start": 3.72,
+          "end": 4.2
+        },
+        {
+          "word": "cuma",
+          "start": 4.2,
+          "end": 4.6
+        },
+        {
+          "word": "pakai",
+          "start": 4.6,
+          "end": 4.84
+        },
+        {
+          "word": "sebatang",
+          "start": 4.84,
+          "end": 5.18
+        },
+        {
+          "word": "peniti?",
+          "start": 5.18,
+          "end": 6.16
+        },
+        {
+          "word": "Kalo",
+          "start": 7.36,
+          "end": 7.52
+        },
+        {
+          "word": "kita",
+          "start": 7.52,
+          "end": 7.76
+        },
+        {
+          "word": "belah",
+          "start": 7.76,
+          "end": 7.9
+        },
+        {
+          "word": "bagian",
+          "start": 7.9,
+          "end": 8.18
+        },
+        {
+          "word": "dalamnya,",
+          "start": 8.18,
+          "end": 8.8
+        },
+        {
+          "word": "ada",
+          "start": 8.8,
+          "end": 9.2
+        },
+        {
+          "word": "lima",
+          "start": 9.2,
+          "end": 9.52
+        },
+        {
+          "word": "tumpukan",
+          "start": 9.52,
+          "end": 10.02
+        },
+        {
+          "word": "pin",
+          "start": 10.02,
+          "end": 10.22
+        },
+        {
+          "word": "pegas",
+          "start": 10.22,
+          "end": 10.56
+        },
+        {
+          "word": "yang",
+          "start": 10.56,
+          "end": 10.74
+        },
+        {
+          "word": "terbagi",
+          "start": 10.74,
+          "end": 11.1
+        },
+        {
+          "word": "dua,",
+          "start": 11.1,
+          "end": 11.66
+        },
+        {
+          "word": "pin",
+          "start": 11.66,
+          "end": 11.84
+        },
+        {
+          "word": "bawah",
+          "start": 11.84,
+          "end": 12.14
+        },
+        {
+          "word": "berwarna",
+          "start": 12.14,
+          "end": 12.48
+        },
+        {
+          "word": "biru,",
+          "start": 12.48,
+          "end": 13.02
+        },
+        {
+          "word": "dan",
+          "start": 13.02,
+          "end": 13.2
+        },
+        {
+          "word": "pin",
+          "start": 13.2,
+          "end": 13.38
+        },
+        {
+          "word": "atas",
+          "start": 13.38,
+          "end": 13.68
+        },
+        {
+          "word": "berwarna",
+          "start": 13.68,
+          "end": 14.02
+        },
+        {
+          "word": "merah.",
+          "start": 14.02,
+          "end": 14.3
+        },
+        {
+          "word": "Selama",
+          "start": 15.9,
+          "end": 16.2
+        },
+        {
+          "word": "pin",
+          "start": 16.2,
+          "end": 16.36
+        },
+        {
+          "word": "merah",
+          "start": 16.36,
+          "end": 16.58
+        },
+        {
+          "word": "ini",
+          "start": 16.58,
+          "end": 16.78
+        },
+        {
+          "word": "masih",
+          "start": 16.78,
+          "end": 16.94
+        },
+        {
+          "word": "mengganjal",
+          "start": 16.94,
+          "end": 17.44
+        },
+        {
+          "word": "di",
+          "start": 17.44,
+          "end": 17.58
+        },
+        {
+          "word": "garis",
+          "start": 17.58,
+          "end": 17.76
+        },
+        {
+          "word": "batas,",
+          "start": 17.76,
+          "end": 18.52
+        },
+        {
+          "word": "silinder",
+          "start": 18.52,
+          "end": 18.84
+        },
+        {
+          "word": "kunci",
+          "start": 18.84,
+          "end": 19.14
+        },
+        {
+          "word": "nggak",
+          "start": 19.14,
+          "end": 19.26
+        },
+        {
+          "word": "akan",
+          "start": 19.26,
+          "end": 19.44
+        },
+        {
+          "word": "bisa",
+          "start": 19.44,
+          "end": 19.68
+        },
+        {
+          "word": "berputar",
+          "start": 19.68,
+          "end": 20.2
+        },
+        {
+          "word": "sama",
+          "start": 20.2,
+          "end": 20.46
+        },
+        {
+          "word": "sekali.",
+          "start": 20.46,
+          "end": 20.72
+        },
+        {
+          "word": "Rahasianya",
+          "start": 22.52,
+          "end": 23.14
+        },
+        {
+          "word": "ada",
+          "start": 23.14,
+          "end": 23.4
+        },
+        {
+          "word": "di",
+          "start": 23.4,
+          "end": 23.52
+        },
+        {
+          "word": "cacat",
+          "start": 23.52,
+          "end": 23.74
+        },
+        {
+          "word": "mikroskopis",
+          "start": 23.74,
+          "end": 24.28
+        },
+        {
+          "word": "pabrik.",
+          "start": 24.28,
+          "end": 25.12
+        },
+        {
+          "word": "Saat",
+          "start": 25.18,
+          "end": 25.48
+        },
+        {
+          "word": "alat",
+          "start": 25.48,
+          "end": 25.7
+        },
+        {
+          "word": "penahan",
+          "start": 25.7,
+          "end": 26
+        },
+        {
+          "word": "memutar",
+          "start": 26,
+          "end": 26.32
+        },
+        {
+          "word": "silinder",
+          "start": 26.32,
+          "end": 26.72
+        },
+        {
+          "word": "sedikit",
+          "start": 26.72,
+          "end": 27.22
+        },
+        {
+          "word": "saja,",
+          "start": 27.22,
+          "end": 28.06
+        },
+        {
+          "word": "satu",
+          "start": 28.06,
+          "end": 28.2
+        },
+        {
+          "word": "pin",
+          "start": 28.2,
+          "end": 28.44
+        },
+        {
+          "word": "paling",
+          "start": 28.44,
+          "end": 28.64
+        },
+        {
+          "word": "sempit",
+          "start": 28.64,
+          "end": 28.98
+        },
+        {
+          "word": "bakal",
+          "start": 28.98,
+          "end": 29.18
+        },
+        {
+          "word": "langsung",
+          "start": 29.18,
+          "end": 29.38
+        },
+        {
+          "word": "terjepit.",
+          "start": 29.38,
+          "end": 29.98
+        },
+        {
+          "word": "Nah,",
+          "start": 31.84,
+          "end": 32.12
+        },
+        {
+          "word": "selesai!",
+          "start": 32.12,
+          "end": 32.48
+        }
+      ],
+      "segments": [
+        {
+          "id": 0,
+          "seek": 0,
+          "start": 0,
+          "end": 5.7599998,
+          "text": " Pernah penasaran, gimana gembok baja sekuat ini bisa dibobol cuma pakai sebatang peniti?",
+          "tokens": [
+            50365,
+            430,
+            1248,
+            545,
+            3435,
+            296,
+            17142,
+            11,
+            27071,
+            2095,
+            7173,
+            21666,
+            49427,
+            369,
+            5279,
+            267,
+            7408,
+            14386,
+            23064,
+            996,
+            401,
+            44630,
+            49062,
+            369,
+            11980,
+            656,
+            3435,
+            8707,
+            30,
+            50653
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1262116,
+          "compression_ratio": 1.6785715,
+          "no_speech_prob": 0.00014436245
+        },
+        {
+          "id": 1,
+          "seek": 0,
+          "start": 7.3599997,
+          "end": 14.4,
+          "text": " Kalo kita belah bagian dalamnya, ada lima tumpukan pin pegas yang terbagi dua, pin bawah berwarna biru, dan pin atas berwarna merah.",
+          "tokens": [
+            50733,
+            591,
+            10334,
+            8965,
+            989,
+            545,
+            3411,
+            952,
+            23063,
+            7457,
+            11,
+            11063,
+            2364,
+            64,
+            256,
+            1420,
+            22324,
+            5447,
+            520,
+            10549,
+            5581,
+            1796,
+            17282,
+            72,
+            40173,
+            11,
+            5447,
+            40463,
+            545,
+            5948,
+            6925,
+            629,
+            1904,
+            84,
+            11,
+            3277,
+            5447,
+            412,
+            296,
+            5948,
+            6925,
+            629,
+            3551,
+            545,
+            13,
+            51085
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1262116,
+          "compression_ratio": 1.6785715,
+          "no_speech_prob": 0.00014436245
+        },
+        {
+          "id": 2,
+          "seek": 0,
+          "start": 15.88,
+          "end": 20.8,
+          "text": " Selama pin merah ini masih mengganjal di garis batas, silinder kunci nggak akan bisa berputar sama sekali.",
+          "tokens": [
+            51159,
+            10736,
+            2404,
+            5447,
+            3551,
+            545,
+            7408,
+            31510,
+            15330,
+            1275,
+            22600,
+            1026,
+            3691,
+            271,
+            7362,
+            296,
+            11,
+            3425,
+            5669,
+            8215,
+            537,
+            28631,
+            16281,
+            14386,
+            5948,
+            2582,
+            289,
+            17768,
+            45016,
+            13,
+            51405
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1262116,
+          "compression_ratio": 1.6785715,
+          "no_speech_prob": 0.00014436245
+        },
+        {
+          "id": 3,
+          "seek": 0,
+          "start": 22.439999,
+          "end": 24.64,
+          "text": " Rahasianya ada di cacat mikroskopis pabrik.",
+          "tokens": [
+            51487,
+            497,
+            545,
+            296,
+            952,
+            3016,
+            11063,
+            1026,
+            269,
+            326,
+            267,
+            23959,
+            2635,
+            43855,
+            271,
+            280,
+            455,
+            14456,
+            13,
+            51597
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1262116,
+          "compression_ratio": 1.6785715,
+          "no_speech_prob": 0.00014436245
+        },
+        {
+          "id": 4,
+          "seek": 0,
+          "start": 25.08,
+          "end": 29.84,
+          "text": " Saat alat penahan memutar silinder sedikit saja, satu pin paling sempit bakal langsung terjepit.",
+          "tokens": [
+            51619,
+            6299,
+            267,
+            419,
+            267,
+            3435,
+            21436,
+            1334,
+            32142,
+            3425,
+            5669,
+            9643,
+            48183,
+            32617,
+            11,
+            27679,
+            5447,
+            49626,
+            369,
+            2455,
+            270,
+            5657,
+            304,
+            2265,
+            32052,
+            1796,
+            73,
+            595,
+            270,
+            13,
+            51857
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1262116,
+          "compression_ratio": 1.6785715,
+          "no_speech_prob": 0.00014436245
+        },
+        {
+          "id": 5,
+          "seek": 3000,
+          "start": 30,
+          "end": 32,
+          "text": " Nah, selesai!",
+          "tokens": [
+            50365,
+            13933,
+            11,
+            5851,
+            279,
+            1301,
+            0,
+            50465
+          ],
+          "temperature": 0,
+          "avg_logprob": -1.2268273,
+          "compression_ratio": 0.6363636,
+          "no_speech_prob": 0.0011720657
+        }
+      ],
+      "x_groq": {
+        "id": "req_01m92vkfg0ermsjj62khsc72v0"
+      }
+    },
+    "model": "whisper-large-v3"
+  },
+  "802d0338e3a9b357": {
+    "data": {
+      "task": "transcribe",
+      "language": "Indonesian",
+      "duration": 48.789999616,
+      "text": " Pernah penasaran, gimana gembok baja sekuat ini bisa dibobol cuma pakai sebatang peniti? Kalau kita belah bagian dalamnya, ada lima tumpukan pin pegas yang terbagi dua. Pin bawah berwarna biru, dan pin atas berwarna merah. Selama pin merah ini masih mengganjal di garis batas, silinder kunci nggak akan bisa berputar sama sekali. Rahasianya ada di cacat mikroskopis pabrik. Saat alat penahan memutar silinder sedikit saja, satu pin paling sempit bakal langsung terjepit. Nah, ujung peniti tinggal mendorong pin yang terjepit itu naik sampai sejajar di garis batas. Klik! Pin merah pun mengunci di atas, lalu kita ulangi ke pin berikutnya satu per satu. Begitu pin terakhir sejajar, semua penghalang lenyap, silinder berputar bebas, dan gembok langsung terbuka.",
+      "words": [
+        {
+          "word": "Pernah",
+          "start": 0,
+          "end": 0.24
+        },
+        {
+          "word": "penasaran,",
+          "start": 0.24,
+          "end": 1.06
+        },
+        {
+          "word": "gimana",
+          "start": 1.06,
+          "end": 1.86
+        },
+        {
+          "word": "gembok",
+          "start": 1.86,
+          "end": 2.34
+        },
+        {
+          "word": "baja",
+          "start": 2.34,
+          "end": 2.66
+        },
+        {
+          "word": "sekuat",
+          "start": 2.66,
+          "end": 3.2
+        },
+        {
+          "word": "ini",
+          "start": 3.2,
+          "end": 3.46
+        },
+        {
+          "word": "bisa",
+          "start": 3.46,
+          "end": 3.7
+        },
+        {
+          "word": "dibobol",
+          "start": 3.7,
+          "end": 4.16
+        },
+        {
+          "word": "cuma",
+          "start": 4.16,
+          "end": 4.56
+        },
+        {
+          "word": "pakai",
+          "start": 4.56,
+          "end": 4.84
+        },
+        {
+          "word": "sebatang",
+          "start": 4.84,
+          "end": 5.16
+        },
+        {
+          "word": "peniti?",
+          "start": 5.16,
+          "end": 5.7
+        },
+        {
+          "word": "Kalau",
+          "start": 7.32,
+          "end": 7.5
+        },
+        {
+          "word": "kita",
+          "start": 7.5,
+          "end": 7.7
+        },
+        {
+          "word": "belah",
+          "start": 7.7,
+          "end": 7.9
+        },
+        {
+          "word": "bagian",
+          "start": 7.9,
+          "end": 8.16
+        },
+        {
+          "word": "dalamnya,",
+          "start": 8.16,
+          "end": 8.8
+        },
+        {
+          "word": "ada",
+          "start": 8.8,
+          "end": 9.2
+        },
+        {
+          "word": "lima",
+          "start": 9.2,
+          "end": 9.5
+        },
+        {
+          "word": "tumpukan",
+          "start": 9.5,
+          "end": 9.98
+        },
+        {
+          "word": "pin",
+          "start": 9.98,
+          "end": 10.2
+        },
+        {
+          "word": "pegas",
+          "start": 10.2,
+          "end": 10.52
+        },
+        {
+          "word": "yang",
+          "start": 10.52,
+          "end": 10.72
+        },
+        {
+          "word": "terbagi",
+          "start": 10.72,
+          "end": 11.04
+        },
+        {
+          "word": "dua.",
+          "start": 11.04,
+          "end": 11.38
+        },
+        {
+          "word": "Pin",
+          "start": 11.38,
+          "end": 11.84
+        },
+        {
+          "word": "bawah",
+          "start": 11.84,
+          "end": 12.1
+        },
+        {
+          "word": "berwarna",
+          "start": 12.1,
+          "end": 12.46
+        },
+        {
+          "word": "biru,",
+          "start": 12.46,
+          "end": 13.08
+        },
+        {
+          "word": "dan",
+          "start": 13.08,
+          "end": 13.18
+        },
+        {
+          "word": "pin",
+          "start": 13.18,
+          "end": 13.36
+        },
+        {
+          "word": "atas",
+          "start": 13.36,
+          "end": 13.66
+        },
+        {
+          "word": "berwarna",
+          "start": 13.66,
+          "end": 13.98
+        },
+        {
+          "word": "merah.",
+          "start": 13.98,
+          "end": 14.38
+        },
+        {
+          "word": "Selama",
+          "start": 15.86,
+          "end": 16.2
+        },
+        {
+          "word": "pin",
+          "start": 16.2,
+          "end": 16.34
+        },
+        {
+          "word": "merah",
+          "start": 16.34,
+          "end": 16.56
+        },
+        {
+          "word": "ini",
+          "start": 16.56,
+          "end": 16.72
+        },
+        {
+          "word": "masih",
+          "start": 16.72,
+          "end": 16.92
+        },
+        {
+          "word": "mengganjal",
+          "start": 16.92,
+          "end": 17.42
+        },
+        {
+          "word": "di",
+          "start": 17.42,
+          "end": 17.56
+        },
+        {
+          "word": "garis",
+          "start": 17.56,
+          "end": 17.72
+        },
+        {
+          "word": "batas,",
+          "start": 17.72,
+          "end": 18.5
+        },
+        {
+          "word": "silinder",
+          "start": 18.5,
+          "end": 18.82
+        },
+        {
+          "word": "kunci",
+          "start": 18.82,
+          "end": 19.12
+        },
+        {
+          "word": "nggak",
+          "start": 19.12,
+          "end": 19.24
+        },
+        {
+          "word": "akan",
+          "start": 19.24,
+          "end": 19.38
+        },
+        {
+          "word": "bisa",
+          "start": 19.38,
+          "end": 19.64
+        },
+        {
+          "word": "berputar",
+          "start": 19.64,
+          "end": 20.18
+        },
+        {
+          "word": "sama",
+          "start": 20.18,
+          "end": 20.38
+        },
+        {
+          "word": "sekali.",
+          "start": 20.38,
+          "end": 20.84
+        },
+        {
+          "word": "Rahasianya",
+          "start": 22.42,
+          "end": 23.12
+        },
+        {
+          "word": "ada",
+          "start": 23.12,
+          "end": 23.38
+        },
+        {
+          "word": "di",
+          "start": 23.38,
+          "end": 23.5
+        },
+        {
+          "word": "cacat",
+          "start": 23.5,
+          "end": 23.72
+        },
+        {
+          "word": "mikroskopis",
+          "start": 23.72,
+          "end": 24.24
+        },
+        {
+          "word": "pabrik.",
+          "start": 24.24,
+          "end": 24.8
+        },
+        {
+          "word": "Saat",
+          "start": 24.8,
+          "end": 25.46
+        },
+        {
+          "word": "alat",
+          "start": 25.46,
+          "end": 25.68
+        },
+        {
+          "word": "penahan",
+          "start": 25.68,
+          "end": 25.96
+        },
+        {
+          "word": "memutar",
+          "start": 25.96,
+          "end": 26.28
+        },
+        {
+          "word": "silinder",
+          "start": 26.28,
+          "end": 26.68
+        },
+        {
+          "word": "sedikit",
+          "start": 26.68,
+          "end": 27.18
+        },
+        {
+          "word": "saja,",
+          "start": 27.18,
+          "end": 27.72
+        },
+        {
+          "word": "satu",
+          "start": 27.72,
+          "end": 28.16
+        },
+        {
+          "word": "pin",
+          "start": 28.16,
+          "end": 28.42
+        },
+        {
+          "word": "paling",
+          "start": 28.42,
+          "end": 28.6
+        },
+        {
+          "word": "sempit",
+          "start": 28.6,
+          "end": 28.94
+        },
+        {
+          "word": "bakal",
+          "start": 28.94,
+          "end": 29.16
+        },
+        {
+          "word": "langsung",
+          "start": 29.16,
+          "end": 29.36
+        },
+        {
+          "word": "terjepit.",
+          "start": 29.36,
+          "end": 29.98
+        },
+        {
+          "word": "Nah,",
+          "start": 30,
+          "end": 32.18
+        },
+        {
+          "word": "ujung",
+          "start": 32.18,
+          "end": 32.32
+        },
+        {
+          "word": "peniti",
+          "start": 32.32,
+          "end": 32.66
+        },
+        {
+          "word": "tinggal",
+          "start": 32.66,
+          "end": 32.96
+        },
+        {
+          "word": "mendorong",
+          "start": 32.96,
+          "end": 33.26
+        },
+        {
+          "word": "pin",
+          "start": 33.26,
+          "end": 33.48
+        },
+        {
+          "word": "yang",
+          "start": 33.48,
+          "end": 33.62
+        },
+        {
+          "word": "terjepit",
+          "start": 33.62,
+          "end": 33.92
+        },
+        {
+          "word": "itu",
+          "start": 33.92,
+          "end": 34.14
+        },
+        {
+          "word": "naik",
+          "start": 34.14,
+          "end": 34.26
+        },
+        {
+          "word": "sampai",
+          "start": 34.26,
+          "end": 34.58
+        },
+        {
+          "word": "sejajar",
+          "start": 34.58,
+          "end": 35.04
+        },
+        {
+          "word": "di",
+          "start": 35.04,
+          "end": 35.2
+        },
+        {
+          "word": "garis",
+          "start": 35.2,
+          "end": 35.36
+        },
+        {
+          "word": "batas.",
+          "start": 35.36,
+          "end": 35.9
+        },
+        {
+          "word": "Klik!",
+          "start": 35.9,
+          "end": 36.5
+        },
+        {
+          "word": "Pin",
+          "start": 36.5,
+          "end": 37.2
+        },
+        {
+          "word": "merah",
+          "start": 37.2,
+          "end": 37.44
+        },
+        {
+          "word": "pun",
+          "start": 37.44,
+          "end": 37.6
+        },
+        {
+          "word": "mengunci",
+          "start": 37.6,
+          "end": 37.88
+        },
+        {
+          "word": "di",
+          "start": 37.88,
+          "end": 38.04
+        },
+        {
+          "word": "atas,",
+          "start": 38.04,
+          "end": 38.48
+        },
+        {
+          "word": "lalu",
+          "start": 38.48,
+          "end": 38.8
+        },
+        {
+          "word": "kita",
+          "start": 38.8,
+          "end": 39
+        },
+        {
+          "word": "ulangi",
+          "start": 39,
+          "end": 39.22
+        },
+        {
+          "word": "ke",
+          "start": 39.22,
+          "end": 39.36
+        },
+        {
+          "word": "pin",
+          "start": 39.36,
+          "end": 39.48
+        },
+        {
+          "word": "berikutnya",
+          "start": 39.48,
+          "end": 39.88
+        },
+        {
+          "word": "satu",
+          "start": 39.88,
+          "end": 40.34
+        },
+        {
+          "word": "per",
+          "start": 40.34,
+          "end": 40.58
+        },
+        {
+          "word": "satu.",
+          "start": 40.58,
+          "end": 41.02
+        },
+        {
+          "word": "Begitu",
+          "start": 41.02,
+          "end": 43.12
+        },
+        {
+          "word": "pin",
+          "start": 43.12,
+          "end": 43.32
+        },
+        {
+          "word": "terakhir",
+          "start": 43.32,
+          "end": 43.6
+        },
+        {
+          "word": "sejajar,",
+          "start": 43.6,
+          "end": 44.3
+        },
+        {
+          "word": "semua",
+          "start": 44.3,
+          "end": 44.86
+        },
+        {
+          "word": "penghalang",
+          "start": 44.86,
+          "end": 45.32
+        },
+        {
+          "word": "lenyap,",
+          "start": 45.32,
+          "end": 45.92
+        },
+        {
+          "word": "silinder",
+          "start": 45.92,
+          "end": 46.28
+        },
+        {
+          "word": "berputar",
+          "start": 46.28,
+          "end": 46.7
+        },
+        {
+          "word": "bebas,",
+          "start": 46.7,
+          "end": 47.22
+        },
+        {
+          "word": "dan",
+          "start": 47.22,
+          "end": 47.36
+        },
+        {
+          "word": "gembok",
+          "start": 47.36,
+          "end": 47.64
+        },
+        {
+          "word": "langsung",
+          "start": 47.64,
+          "end": 48.06
+        },
+        {
+          "word": "terbuka.",
+          "start": 48.06,
+          "end": 48.62
+        }
+      ],
+      "segments": [
+        {
+          "id": 0,
+          "seek": 0,
+          "start": 0,
+          "end": 5.7999997,
+          "text": " Pernah penasaran, gimana gembok baja sekuat ini bisa dibobol cuma pakai sebatang peniti?",
+          "tokens": [
+            50365,
+            430,
+            1248,
+            545,
+            3435,
+            296,
+            17142,
+            11,
+            27071,
+            2095,
+            7173,
+            21666,
+            49427,
+            369,
+            5279,
+            267,
+            7408,
+            14386,
+            23064,
+            996,
+            401,
+            44630,
+            49062,
+            369,
+            11980,
+            656,
+            3435,
+            8707,
+            30,
+            50655
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11482911,
+          "compression_ratio": 1.6643109,
+          "no_speech_prob": 0
+        },
+        {
+          "id": 1,
+          "seek": 0,
+          "start": 7.3999996,
+          "end": 14.4,
+          "text": " Kalau kita belah bagian dalamnya, ada lima tumpukan pin pegas yang terbagi dua. Pin bawah berwarna biru, dan pin atas berwarna merah.",
+          "tokens": [
+            50735,
+            36366,
+            8965,
+            989,
+            545,
+            3411,
+            952,
+            23063,
+            7457,
+            11,
+            11063,
+            2364,
+            64,
+            256,
+            1420,
+            22324,
+            5447,
+            520,
+            10549,
+            5581,
+            1796,
+            17282,
+            72,
+            40173,
+            13,
+            22619,
+            40463,
+            545,
+            5948,
+            6925,
+            629,
+            1904,
+            84,
+            11,
+            3277,
+            5447,
+            412,
+            296,
+            5948,
+            6925,
+            629,
+            3551,
+            545,
+            13,
+            51085
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11482911,
+          "compression_ratio": 1.6643109,
+          "no_speech_prob": 0
+        },
+        {
+          "id": 2,
+          "seek": 0,
+          "start": 16,
+          "end": 20.8,
+          "text": " Selama pin merah ini masih mengganjal di garis batas, silinder kunci nggak akan bisa berputar sama sekali.",
+          "tokens": [
+            51165,
+            10736,
+            2404,
+            5447,
+            3551,
+            545,
+            7408,
+            31510,
+            15330,
+            1275,
+            22600,
+            1026,
+            3691,
+            271,
+            7362,
+            296,
+            11,
+            3425,
+            5669,
+            8215,
+            537,
+            28631,
+            16281,
+            14386,
+            5948,
+            2582,
+            289,
+            17768,
+            45016,
+            13,
+            51405
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11482911,
+          "compression_ratio": 1.6643109,
+          "no_speech_prob": 0
+        },
+        {
+          "id": 3,
+          "seek": 0,
+          "start": 22.4,
+          "end": 29.8,
+          "text": " Rahasianya ada di cacat mikroskopis pabrik. Saat alat penahan memutar silinder sedikit saja, satu pin paling sempit bakal langsung terjepit.",
+          "tokens": [
+            51485,
+            17844,
+            296,
+            952,
+            3016,
+            11063,
+            1026,
+            269,
+            326,
+            267,
+            23959,
+            2635,
+            43855,
+            271,
+            280,
+            455,
+            14456,
+            13,
+            6299,
+            267,
+            419,
+            267,
+            3435,
+            21436,
+            1334,
+            32142,
+            3425,
+            5669,
+            9643,
+            48183,
+            32617,
+            11,
+            27679,
+            5447,
+            49626,
+            369,
+            2455,
+            270,
+            5657,
+            304,
+            2265,
+            32052,
+            1796,
+            73,
+            595,
+            270,
+            13,
+            51855
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11482911,
+          "compression_ratio": 1.6643109,
+          "no_speech_prob": 0
+        },
+        {
+          "id": 4,
+          "seek": 3000,
+          "start": 30,
+          "end": 48.8,
+          "text": " Nah, ujung peniti tinggal mendorong pin yang terjepit itu naik sampai sejajar di garis batas. Klik! Pin merah pun mengunci di atas, lalu kita ulangi ke pin berikutnya satu per satu. Begitu pin terakhir sejajar, semua penghalang lenyap, silinder berputar bebas, dan gembok langsung terbuka.",
+          "tokens": [
+            50365,
+            13933,
+            11,
+            344,
+            29773,
+            3435,
+            8707,
+            17922,
+            9800,
+            31161,
+            284,
+            556,
+            5447,
+            5581,
+            1796,
+            73,
+            595,
+            270,
+            9032,
+            1667,
+            1035,
+            38569,
+            369,
+            73,
+            1805,
+            289,
+            1026,
+            3691,
+            271,
+            7362,
+            296,
+            13,
+            591,
+            13462,
+            0,
+            22619,
+            3551,
+            545,
+            4468,
+            15330,
+            11228,
+            1026,
+            412,
+            296,
+            11,
+            287,
+            4929,
+            8965,
+            20352,
+            43481,
+            803,
+            5447,
+            5948,
+            49971,
+            7457,
+            27679,
+            680,
+            27679,
+            13,
+            879,
+            70,
+            6380,
+            5447,
+            1796,
+            14532,
+            347,
+            369,
+            73,
+            1805,
+            289,
+            11,
+            28195,
+            17289,
+            4947,
+            656,
+            40116,
+            88,
+            569,
+            11,
+            3425,
+            5669,
+            5948,
+            2582,
+            289,
+            312,
+            16342,
+            11,
+            3277,
+            7173,
+            21666,
+            2265,
+            32052,
+            1796,
+            65,
+            13599,
+            13,
+            51305
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.055133563,
+          "compression_ratio": 1.5263158,
+          "no_speech_prob": 0
+        }
+      ],
+      "x_groq": {
+        "id": "req_01m92vq1xwenp9mcqtx9ac9a0s"
+      }
+    },
+    "model": "whisper-large-v3-turbo"
+  }
+}
