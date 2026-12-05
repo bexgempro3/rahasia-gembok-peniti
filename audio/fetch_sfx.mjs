@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fetches genuine CC0 real-world metallic/lock recordings via scripts/sfx.mjs.
- * Gracefully skips any cue if Openverse/Wikimedia is temporarily rate-limited
- * so audio/mix.py can always blend available CC0 clips with dsp.py physical modeling.
+ * Fetches genuine verified CC0 real-world metallic/lock recordings via scripts/sfx.mjs.
+ * Gracefully skips any cue if Openverse is temporarily rate-limited.
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -15,8 +14,6 @@ const CUES = [
   { query: "metal click", out: "assets/sfx/metal_click.wav", maxDur: 4, trim: "0:0.6" },
   { query: "metal scrape", out: "assets/sfx/metal_scrape.wav", maxDur: 6, trim: "0:1.2" },
   { query: "padlock", out: "assets/sfx/padlock.wav", maxDur: 6, trim: "0:1.5" },
-  { query: "spring metal", out: "assets/sfx/spring_metal.wav", maxDur: 5, trim: "0:1.0" },
-  { query: "room tone", out: "assets/sfx/room_tone.wav", maxDur: 30, trim: "0:12" },
 ];
 
 for (const c of CUES) {
